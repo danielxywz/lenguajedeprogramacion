@@ -5,4 +5,3 @@ materia de septimo
 Rabih Bazi
 Daniel Rodriguez
 Augusto Vielma 
-Daniela Velasquez
