@@ -1,6 +1,6 @@
 # Task Tracker CLI
 
-**Autores: Rabih Bazi, Augusto Vielma, Daniel Rodriguez, Daniela Velasquez
+**Autores: Rabih Bazi, Augusto Vielma, Daniel Rodriguez
 
 Aplicación de línea de comandos (CLI) escrita en **Go** para gestionar tareas personales. Permite agregar, listar, actualizar, eliminar y cambiar el estado de tareas, persistiendo todo en un archivo JSON local.
 
