@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Razas de gatos — API Gatos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="user-name">Cargando…</h1>
+    <div class="actions">
+      <button id="logout-btn">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <div class="search-wrapper">
+    <input type="text" id="search" placeholder="Buscar raza (ej. siam, persa, bengalí)…" autocomplete="off">
+    <button id="clear-search" type="button" title="Limpiar">✕</button>
+  </div>
+
+  <p class="meta" id="count"></p>
+  <p class="error-box" id="error-box"></p>
+
+  <main class="grid" id="grid"></main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

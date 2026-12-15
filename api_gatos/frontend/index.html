@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión — API Gatos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Iniciar sesión</h1>
+    <form id="login-form">
+      <label>Correo electrónico
+        <input type="email" id="email" required autocomplete="email">
+      </label>
+      <label>Contraseña
+        <input type="password" id="password" required autocomplete="current-password">
+      </label>
+      <div class="error" id="error"></div>
+      <button type="submit" id="submit-btn">Entrar</button>
+    </form>
+    <p class="auth-link">¿No tienes cuenta? <a href="register.html">Regístrate</a></p>
+  </div>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
