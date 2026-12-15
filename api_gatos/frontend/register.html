@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro — API Gatos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Crear cuenta</h1>
+    <form id="register-form">
+      <label>Nombre
+        <input type="text" id="nombre" required autocomplete="given-name">
+      </label>
+      <label>Apellido
+        <input type="text" id="apellido" required autocomplete="family-name">
+      </label>
+      <label>Correo electrónico
+        <input type="email" id="email" required autocomplete="email">
+      </label>
+      <label>Contraseña
+        <input type="password" id="password" required minlength="6" autocomplete="new-password">
+      </label>
+      <label>Repite la contraseña
+        <input type="password" id="password_confirm" required minlength="6" autocomplete="new-password">
+      </label>
+      <div class="error" id="error"></div>
+      <div class="success" id="success"></div>
+      <button type="submit" id="submit-btn">Registrarse</button>
+    </form>
+    <p class="auth-link">¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+  </div>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
