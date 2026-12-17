@@ -111,13 +111,17 @@
     </div>
   </section>
 
-  <!-- Buscador -->
+  <!-- Buscador + favoritos -->
   <div class="search-wrapper">
     <div class="search-input-box">
       <span class="search-icon" aria-hidden="true">🐾</span>
       <input type="text" id="search" placeholder="Buscar raza (ej. siam, persa, bengalí)…"
              autocomplete="off" aria-label="Buscar raza de gato">
     </div>
+
+    <button id="favorites-btn" type="button" title="Ver solo favoritos"
+            aria-pressed="false">♥ Favoritos (0)</button>
+
     <button id="clear-search" type="button" title="Limpiar búsqueda"
             aria-label="Limpiar búsqueda">✕</button>
   </div>
