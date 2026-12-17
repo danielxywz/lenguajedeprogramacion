@@ -1,7 +1,2 @@
-# lenguaje dep rogramacion (Repositorio en grupo)
+# lenguajedeprogramacion
 materia de septimo
-
-# Integrantes:
-Rabih Bazi
-Daniel Rodriguez
-Augusto Vielma 
