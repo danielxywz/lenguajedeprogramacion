@@ -76,6 +76,18 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 .search-wrapper input { flex: 1; }
 
+.paw-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  border-radius: 8px;
+  background: #fffaf7;
+  border: 1px solid #cfd8e3;
+  font-size: 1.05rem;
+  user-select: none;
+}
+
 .meta {
   max-width: 900px;
   margin: 0 auto 12px;
@@ -149,7 +161,7 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/*Favoritos*/
+/* Favoritos */
 .card {
   position: relative;
   cursor: pointer;
@@ -231,20 +243,13 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .modal-content h2 { margin: 0 0 8px; }
 .modal-content p { margin: 6px 0; line-height: 1.45; }
 
-#logout-btn {
+#logout-btn,
+#clear-search {
   background: #d97867;
   color: #fff;
 }
 
-#logout-btn:hover {
-  background: #c26252;
-}
-
-#clear-search {
-  background: #d97867; 
-  color: #fff;
-}
-
+#logout-btn:hover,
 #clear-search:hover {
-  background: #c26252; 
+  background: #c26252;
 }
