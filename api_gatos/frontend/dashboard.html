@@ -16,6 +16,7 @@
 
   <div class="search-wrapper">
     <input type="text" id="search" placeholder="Buscar raza (ej. siam, persa, bengalí)…" autocomplete="off">
+    <button id="fav-filter-btn" type="button" title="Ver favoritos">★ Favoritos</button>
     <button id="clear-search" type="button" title="Limpiar">✕</button>
   </div>
 
@@ -23,6 +24,13 @@
   <p class="error-box" id="error-box"></p>
 
   <main class="grid" id="grid"></main>
+
+  <div id="breed-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <button id="close-modal" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
 
   <script type="module" src="js/dashboard.js"></script>
 </body>
