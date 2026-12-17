@@ -10,6 +10,7 @@ a través de un backend en FastAPI.
 - Rabih Bazi — Backend (FastAPI, auth, proxy)
 - Augusto Vielma — Frontend (HTML/CSS/JS)
 - Daniel Rodríguez — Revisión y QA
+- Daniela Velázquez  — Frontend (HTML/CSS/JS)
 
 ---
 
