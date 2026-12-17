@@ -6,30 +6,79 @@
   <title>Registro — API Gatos</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <div class="auth-container">
-    <h1>Crear cuenta</h1>
-    <form id="register-form">
-      <label>Nombre
-        <input type="text" id="nombre" required autocomplete="given-name">
-      </label>
-      <label>Apellido
-        <input type="text" id="apellido" required autocomplete="family-name">
-      </label>
-      <label>Correo electrónico
-        <input type="email" id="email" required autocomplete="email">
-      </label>
-      <label>Contraseña
-        <input type="password" id="password" required minlength="6" autocomplete="new-password">
-      </label>
-      <label>Repite la contraseña
-        <input type="password" id="password_confirm" required minlength="6" autocomplete="new-password">
-      </label>
-      <div class="error" id="error"></div>
-      <div class="success" id="success"></div>
-      <button type="submit" id="submit-btn">Registrarse</button>
-    </form>
-    <p class="auth-link">¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+<body class="auth-page">
+  <div class="auth-wrapper">
+    <div class="cat-peeker cat-peeker-ginger" aria-hidden="true">
+      <svg viewBox="0 0 160 95" class="cat-svg" xmlns="http://www.w3.org/2000/svg">
+        <!-- Orejas -->
+        <path class="cat-ear cat-ear-left" d="M32 58 L22 14 L62 36 Z" fill="#e07a5f"/>
+        <path d="M35 50 L29 24 L53 38 Z" fill="#fbd3c8"/>
+        <path class="cat-ear cat-ear-right" d="M128 58 L138 14 L98 36 Z" fill="#e07a5f"/>
+        <path d="M125 50 L131 24 L107 38 Z" fill="#fbd3c8"/>
+        <!-- Cabeza -->
+        <ellipse cx="80" cy="64" rx="52" ry="40" fill="#e07a5f"/>
+        <!-- Manchas atigradas en la frente -->
+        <path d="M74 30 L76 41 M80 28 L80 42 M86 30 L84 41" stroke="#c0563c" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Ojos felices -->
+        <ellipse class="cat-eye" cx="59" cy="59" rx="7" ry="8" fill="#fef3c7"/>
+        <ellipse class="cat-eye" cx="101" cy="59" rx="7" ry="8" fill="#fef3c7"/>
+        <ellipse class="cat-pupil" cx="59" cy="59" rx="3.2" ry="5.5" fill="#2d2a32"/>
+        <ellipse class="cat-pupil" cx="101" cy="59" rx="3.2" ry="5.5" fill="#2d2a32"/>
+        <circle cx="57" cy="56" r="1.6" fill="#fff"/>
+        <circle cx="99" cy="56" r="1.6" fill="#fff"/>
+        <!-- Mejillas -->
+        <ellipse cx="45" cy="69" rx="6" ry="3.5" fill="#fbd3c8" opacity="0.75"/>
+        <ellipse cx="115" cy="69" rx="6" ry="3.5" fill="#fbd3c8" opacity="0.75"/>
+        <!-- Nariz y boca -->
+        <path d="M76 68 L84 68 L80 73 Z" fill="#fff"/>
+        <path d="M73 76 Q76.5 80 80 75 Q83.5 80 87 76" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <!-- Bigotes -->
+        <line x1="20" y1="63" x2="42" y2="66" stroke="#fde8e2" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="18" y1="71" x2="41" y2="71" stroke="#fde8e2" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="140" y1="63" x2="118" y2="66" stroke="#fde8e2" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="142" y1="71" x2="119" y2="71" stroke="#fde8e2" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Patitas -->
+        <ellipse cx="44" cy="90" rx="13" ry="8" fill="#e07a5f"/>
+        <ellipse cx="116" cy="90" rx="13" ry="8" fill="#e07a5f"/>
+        <circle cx="40" cy="89" r="2.2" fill="#fbd3c8"/>
+        <circle cx="44" cy="87" r="2.2" fill="#fbd3c8"/>
+        <circle cx="48" cy="89" r="2.2" fill="#fbd3c8"/>
+        <circle cx="112" cy="89" r="2.2" fill="#fbd3c8"/>
+        <circle cx="116" cy="87" r="2.2" fill="#fbd3c8"/>
+        <circle cx="120" cy="89" r="2.2" fill="#fbd3c8"/>
+      </svg>
+    </div>
+
+    <div class="auth-container">
+      <div class="auth-brand">
+        <span class="cat-badge">🐾 API Gatos</span>
+      </div>
+      <h1>Crear cuenta</h1>
+      <p class="auth-subtitle">Únete para descubrir todas las razas felinas</p>
+      <form id="register-form">
+        <div class="form-row">
+          <label>Nombre
+            <input type="text" id="nombre" required autocomplete="given-name" placeholder="Michi">
+          </label>
+          <label>Apellido
+            <input type="text" id="apellido" required autocomplete="family-name" placeholder="Pérez">
+          </label>
+        </div>
+        <label>Correo electrónico
+          <input type="email" id="email" required autocomplete="email" placeholder="michi@ejemplo.com">
+        </label>
+        <label>Contraseña
+          <input type="password" id="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+        </label>
+        <label>Repite la contraseña
+          <input type="password" id="password_confirm" required minlength="6" autocomplete="new-password" placeholder="Repite tu contraseña">
+        </label>
+        <div class="error" id="error"></div>
+        <div class="success" id="success"></div>
+        <button type="submit" id="submit-btn">Registrarse</button>
+      </form>
+      <p class="auth-link">¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+    </div>
   </div>
   <script type="module" src="js/auth.js"></script>
 </body>
