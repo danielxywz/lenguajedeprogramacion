@@ -148,3 +148,6 @@ rutas protegidas. La dependencia get_current_user valida el JWT y carga el
 usuario de la DB.
 Expiración: al vencer el token, el backend responde 401; el cliente debe
 limpiar el token y redirigir al login.
+
+## Para correr el frontend:
+python3 -m http.server 5500 --bind 127.0.0.1
