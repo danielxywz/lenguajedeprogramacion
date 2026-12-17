@@ -239,3 +239,12 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 #logout-btn:hover {
   background: #527391;
 }
+
+#clear-search {
+  background: #d97867; /* salmón oscuro */
+  color: #fff;
+}
+
+#clear-search:hover {
+  background: #c26252; /* un poco más profundo al pasar el mouse */
+}
