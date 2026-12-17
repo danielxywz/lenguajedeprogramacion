@@ -232,19 +232,19 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .modal-content p { margin: 6px 0; line-height: 1.45; }
 
 #logout-btn {
-  background: #6488a8;
+  background: #d97867;
   color: #fff;
 }
 
 #logout-btn:hover {
-  background: #527391;
+  background: #c26252;
 }
 
 #clear-search {
-  background: #d97867; /* salmón oscuro */
+  background: #d97867; 
   color: #fff;
 }
 
 #clear-search:hover {
-  background: #c26252; /* un poco más profundo al pasar el mouse */
+  background: #c26252; 
 }
