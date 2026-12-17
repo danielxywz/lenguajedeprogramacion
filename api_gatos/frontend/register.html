@@ -8,44 +8,58 @@
 </head>
 <body class="auth-page">
   <div class="auth-wrapper">
+
+    <!-- Gato ginger asomándose (misma geometría, colores vía CSS vars) -->
     <div class="cat-peeker cat-peeker-ginger" aria-hidden="true">
       <svg viewBox="0 0 160 95" class="cat-svg" xmlns="http://www.w3.org/2000/svg">
-        <!-- Orejas -->
-        <path class="cat-ear cat-ear-left" d="M32 58 L22 14 L62 36 Z" fill="#e07a5f"/>
-        <path d="M35 50 L29 24 L53 38 Z" fill="#fbd3c8"/>
-        <path class="cat-ear cat-ear-right" d="M128 58 L138 14 L98 36 Z" fill="#e07a5f"/>
-        <path d="M125 50 L131 24 L107 38 Z" fill="#fbd3c8"/>
-        <!-- Cabeza -->
-        <ellipse cx="80" cy="64" rx="52" ry="40" fill="#e07a5f"/>
-        <!-- Manchas atigradas en la frente -->
-        <path d="M74 30 L76 41 M80 28 L80 42 M86 30 L84 41" stroke="#c0563c" stroke-width="2.6" stroke-linecap="round"/>
-        <!-- Ojos felices -->
-        <ellipse class="cat-eye" cx="59" cy="59" rx="7" ry="8" fill="#fef3c7"/>
-        <ellipse class="cat-eye" cx="101" cy="59" rx="7" ry="8" fill="#fef3c7"/>
-        <ellipse class="cat-pupil" cx="59" cy="59" rx="3.2" ry="5.5" fill="#2d2a32"/>
-        <ellipse class="cat-pupil" cx="101" cy="59" rx="3.2" ry="5.5" fill="#2d2a32"/>
-        <circle cx="57" cy="56" r="1.6" fill="#fff"/>
-        <circle cx="99" cy="56" r="1.6" fill="#fff"/>
-        <!-- Mejillas -->
-        <ellipse cx="45" cy="69" rx="6" ry="3.5" fill="#fbd3c8" opacity="0.75"/>
-        <ellipse cx="115" cy="69" rx="6" ry="3.5" fill="#fbd3c8" opacity="0.75"/>
-        <!-- Nariz y boca -->
-        <path d="M76 68 L84 68 L80 73 Z" fill="#fff"/>
-        <path d="M73 76 Q76.5 80 80 75 Q83.5 80 87 76" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-        <!-- Bigotes -->
-        <line x1="20" y1="63" x2="42" y2="66" stroke="#fde8e2" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="18" y1="71" x2="41" y2="71" stroke="#fde8e2" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="140" y1="63" x2="118" y2="66" stroke="#fde8e2" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="142" y1="71" x2="119" y2="71" stroke="#fde8e2" stroke-width="1.8" stroke-linecap="round"/>
-        <!-- Patitas -->
-        <ellipse cx="44" cy="90" rx="13" ry="8" fill="#e07a5f"/>
-        <ellipse cx="116" cy="90" rx="13" ry="8" fill="#e07a5f"/>
-        <circle cx="40" cy="89" r="2.2" fill="#fbd3c8"/>
-        <circle cx="44" cy="87" r="2.2" fill="#fbd3c8"/>
-        <circle cx="48" cy="89" r="2.2" fill="#fbd3c8"/>
-        <circle cx="112" cy="89" r="2.2" fill="#fbd3c8"/>
-        <circle cx="116" cy="87" r="2.2" fill="#fbd3c8"/>
-        <circle cx="120" cy="89" r="2.2" fill="#fbd3c8"/>
+        <ellipse cx="80" cy="52" rx="46" ry="36" fill="var(--cat-main)"/>
+
+        <!-- Rayas frontales (visibles solo en variante ginger) -->
+        <path class="cat-stripe" d="M74 22 L74 32 M80 20 L80 32 M86 22 L86 32"
+              stroke="var(--cat-stripe)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+        <path class="cat-ear cat-ear-left" d="M42 34 L40 4 L68 24 Z" fill="var(--cat-main)"/>
+        <path d="M48 28 L46 12 L60 22 Z" fill="var(--cat-inner)"/>
+
+        <path class="cat-ear cat-ear-right" d="M118 34 L120 4 L92 24 Z" fill="var(--cat-main)"/>
+        <path d="M112 28 L114 12 L100 22 Z" fill="var(--cat-inner)"/>
+
+        <g class="cat-eye">
+          <ellipse cx="62" cy="50" rx="10" ry="11" fill="#fef3c7"/>
+          <ellipse cx="62" cy="50" rx="4.5" ry="7" fill="#1f1d24"/>
+          <circle cx="58" cy="46" r="2.8" fill="#fff"/>
+          <circle cx="65" cy="54" r="1.3" fill="#fff" opacity="0.8"/>
+        </g>
+
+        <g class="cat-eye">
+          <ellipse cx="98" cy="50" rx="10" ry="11" fill="#fef3c7"/>
+          <ellipse cx="98" cy="50" rx="4.5" ry="7" fill="#1f1d24"/>
+          <circle cx="94" cy="46" r="2.8" fill="#fff"/>
+          <circle cx="101" cy="54" r="1.3" fill="#fff" opacity="0.8"/>
+        </g>
+
+        <ellipse cx="46" cy="66" rx="7" ry="4.5" fill="var(--cat-blush)" opacity="0.6"/>
+        <ellipse cx="114" cy="66" rx="7" ry="4.5" fill="var(--cat-blush)" opacity="0.6"/>
+
+        <path d="M75 64 L85 64 L80 69 Z" fill="var(--cat-nose)"/>
+        <path d="M72 72 Q80 78 80 70 Q80 78 88 72"
+              fill="none" stroke="var(--cat-mouth)" stroke-width="2" stroke-linecap="round"/>
+
+        <g stroke="var(--cat-whisker)" stroke-width="1.5" stroke-linecap="round">
+          <line x1="16" y1="58" x2="44" y2="62"/>
+          <line x1="16" y1="65" x2="44" y2="65"/>
+          <line x1="18" y1="72" x2="45" y2="68"/>
+          <line x1="144" y1="58" x2="116" y2="62"/>
+          <line x1="144" y1="65" x2="116" y2="65"/>
+          <line x1="142" y1="72" x2="115" y2="68"/>
+        </g>
+
+        <ellipse cx="52" cy="88" rx="14" ry="7" fill="var(--cat-main)"/>
+        <ellipse cx="108" cy="88" rx="14" ry="7" fill="var(--cat-main)"/>
+        <circle cx="49" cy="89" r="1.8" fill="var(--cat-inner)"/>
+        <circle cx="55" cy="89" r="1.8" fill="var(--cat-inner)"/>
+        <circle cx="105" cy="89" r="1.8" fill="var(--cat-inner)"/>
+        <circle cx="111" cy="89" r="1.8" fill="var(--cat-inner)"/>
       </svg>
     </div>
 
@@ -55,7 +69,8 @@
       </div>
       <h1>Crear cuenta</h1>
       <p class="auth-subtitle">Únete para descubrir todas las razas felinas</p>
-      <form id="register-form">
+
+      <form id="register-form" novalidate>
         <div class="form-row">
           <label>Nombre
             <input type="text" id="nombre" required autocomplete="given-name" placeholder="Michi">
@@ -64,22 +79,29 @@
             <input type="text" id="apellido" required autocomplete="family-name" placeholder="Pérez">
           </label>
         </div>
+
         <label>Correo electrónico
           <input type="email" id="email" required autocomplete="email" placeholder="michi@ejemplo.com">
         </label>
         <label>Contraseña
-          <input type="password" id="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+          <input type="password" id="password" required minlength="8"
+                 autocomplete="new-password" placeholder="Mínimo 8 caracteres">
         </label>
         <label>Repite la contraseña
-          <input type="password" id="password_confirm" required minlength="6" autocomplete="new-password" placeholder="Repite tu contraseña">
+          <input type="password" id="password_confirm" required minlength="8"
+                 autocomplete="new-password" placeholder="Repite tu contraseña">
         </label>
-        <div class="error" id="error"></div>
-        <div class="success" id="success"></div>
+
+        <div class="error" id="error" role="alert" aria-live="polite"></div>
+        <div class="success" id="success" role="status" aria-live="polite"></div>
+
         <button type="submit" id="submit-btn">Registrarse</button>
       </form>
+
       <p class="auth-link">¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
     </div>
   </div>
+
   <script type="module" src="js/auth.js"></script>
 </body>
 </html>
