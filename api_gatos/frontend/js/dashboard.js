@@ -1,163 +1,209 @@
-/**
- * Lógica del dashboard.
- *
- * Responsabilidades:
- *   - Guardia de autenticación (si no hay token, redirige al login).
- *   - Cargar el nombre del usuario (`/auth/me`).
- *   - Cargar la lista inicial de razas (`/api/cats/breeds`).
- *   - Buscador con debounce (300ms) que consulta `/api/cats/search`.
- *   - Renderizar tarjetas con fallback si una raza no tiene imagen.
- *   - Favoritos persistidos en localStorage (clave `favorite_cats`).
- *   - Botón de logout.
- */
-
 import { api } from './api.js';
 
+const TEMPERAMENT_ES = {
+  'Adaptable': 'Adaptable',
+  'Agile': 'Ágil',
+  'Devoted': 'Devoto',
+  'Easy Going': 'Relajado',
+  'Affectionate': 'Cariñoso',
+  'Curious': 'Curioso',
+  'Intelligent': 'Inteligente',
+  'Playful': 'Juguetón',
+  'Loyal': 'Leal',
+  'Active': 'Activo',
+  'Energetic': 'Enérgico',
+  'Friendly': 'Amigable',
+  'Gentle': 'Gentil',
+  'Quiet': 'Tranquilo',
+  'Calm': 'Calmado',
+  'Independent': 'Independiente',
+  'Social': 'Sociable',
+  'Shy': 'Tímido',
+  'Demanding': 'Exigente',
+  'Mischievous': 'Travieso',
+  'Talkative': 'Charlatán',
+  'Territorial': 'Territorial',
+  'Patient': 'Paciente',
+  'Docile': 'Dócil',
+  'Alert': 'Alerta',
+  'Bold': 'Audaz',
+  'Clever': 'Astuto',
+  'Confident': 'Seguro',
+  'Easygoing': 'Relajado',
+  'Even-tempered': 'Ecuánime',
+  'Generous': 'Generoso',
+  'Highly territorial': 'Muy territorial',
+  'Loving': 'Amoroso',
+  'Mellow': 'Suave',
+  'Relaxed': 'Relajado',
+  'Sensitive': 'Sensible',
+  'Sweet': 'Dulce',
+  'Tenacious': 'Tenaz',
+  'Warm': 'Cálido',
+  'Wild': 'Salvaje',
+  'Aggressive': 'Agresivo',
+  'Stubborn': 'Terco',
+  'Good-natured': 'De buen carácter',
+  'Fun-loving': 'Divertido',
+  'Vocal': 'Vocal',
+  'Smart': 'Listo',
+  'Bright': 'Brillante',
+  'Frisky': 'Juguetón',
+  'Interactive': 'Interactivo',
+  'Dominant': 'Dominante',
+  'Strong': 'Fuerte',
+  'Lively': 'Vivaz',
+  'Great mouser': 'Gran cazador de ratones',
+  'Inquisitive': 'Inquisitivo',
+  'Dignified': 'Digno',
+  'Haughty': 'Altivo',
+  'Chatty': 'Charlatán',
+  'Extroverted': 'Extrovertido',
+  'Introverted': 'Introvertido',
+  'Sociable': 'Sociable',
+  'Family-oriented': 'Familiar',
+  'Good with children': 'Bueno con niños',
+  'Good with other animals': 'Bueno con otros animales',
+  'Highly active': 'Muy activo',
+  'Needs exercise': 'Necesita ejercicio',
+  'Low maintenance': 'Bajo mantenimiento',
+  'High maintenance': 'Alto mantenimiento',
+};
+
+const ORIGIN_ES = {
+  'United States': 'Estados Unidos',
+  'Egypt': 'Egipto',
+  'Iran': 'Irán',
+  'United Kingdom': 'Reino Unido',
+  'France': 'Francia',
+  'Germany': 'Alemania',
+  'Russia': 'Rusia',
+  'China': 'China',
+  'Japan': 'Japón',
+  'Thailand': 'Tailandia',
+  'Turkey': 'Turquía',
+  'Greece': 'Grecia',
+  'Italy': 'Italia',
+  'Spain': 'España',
+  'Norway': 'Noruega',
+  'Sweden': 'Suecia',
+  'Finland': 'Finlandia',
+  'Canada': 'Canadá',
+  'Australia': 'Australia',
+  'Brazil': 'Brasil',
+  'Argentina': 'Argentina',
+  'Ethiopia': 'Etiopía',
+  'Kenya': 'Kenia',
+  'Myanmar': 'Birmania',
+  'Myanmar (Burma)': 'Birmania',
+  'Burma': 'Birmania',
+  'United Arab Emirates': 'Emiratos Árabes Unidos',
+  'Cyprus': 'Chipre',
+  'Isle of Man': 'Isla de Man',
+  'Somalia': 'Somalia',
+  'Singapore': 'Singapur',
+  'Korea': 'Corea',
+  'India': 'India',
+  'Malaysia': 'Malasia',
+};
+
+function traducirTemperamento(texto) {
+  if (!texto) return '';
+  return texto.split(',').map((t) => {
+    const key = t.trim();
+    return TEMPERAMENT_ES[key] || key;
+  }).join(', ');
+}
+
+function traducirOrigen(origen) {
+  if (!origen) return 'Origen desconocido';
+  return ORIGIN_ES[origen] || origen;
+}
+
 (function init() {
-  // ---------- Guardia de autenticación ----------
   if (!localStorage.getItem('token')) {
     window.location.replace('index.html');
     return;
   }
 
-  // ---------- Referencias al DOM ----------
   const grid = document.getElementById('grid');
   const countEl = document.getElementById('count');
   const searchInput = document.getElementById('search');
   const clearBtn = document.getElementById('clear-search');
-  const favoritesBtn = document.getElementById('favorites-btn');
   const userNameEl = document.getElementById('user-name');
   const logoutBtn = document.getElementById('logout-btn');
   const errorBox = document.getElementById('error-box');
+  const modal = document.getElementById('breed-modal');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const modalClose = document.getElementById('modal-close');
+  const modalBody = document.getElementById('modal-body');
 
-  // ---------- Favoritos (localStorage) ----------
-  const FAVORITES_KEY = 'favorite_cats';
-
-  let favorites = loadFavorites();
   let currentBreeds = [];
-  let favoritesOnly = false;
 
-  /**
-   * Lee los favoritos guardados.
-   * @returns {Array<Object>}
-   */
-  function loadFavorites() {
-    try {
-      const raw = localStorage.getItem(FAVORITES_KEY);
-      if (!raw) return [];
-
-      const parsed = JSON.parse(raw);
-
-      if (Array.isArray(parsed)) {
-        return parsed.filter((item) => item && item.id != null);
-      }
-
-      if (parsed && typeof parsed === 'object') {
-        return Object.values(parsed).filter((item) => item && item.id != null);
-      }
-
-      return [];
-    } catch {
-      return [];
-    }
-  }
-
-  /** Guarda los favoritos en localStorage. */
-  function saveFavorites() {
-    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
-  }
-
-  /**
-   * Indica si una raza ya está en favoritos.
-   * @param {string|number} id
-   * @returns {boolean}
-   */
-  function isFavorite(id) {
-    return favorites.some((fav) => String(fav.id) === String(id));
-  }
-
-  /** Devuelve una copia de los favoritos actuales. */
-  function getFavorites() {
-    return favorites.slice();
-  }
-
-  /** Actualiza el texto/estado del botón de favoritos. */
-  function updateFavoritesButton() {
-    if (!favoritesBtn) return;
-
-    favoritesBtn.textContent = `♥ Favoritos (${favorites.length})`;
-    favoritesBtn.classList.toggle('active', favoritesOnly);
-    favoritesBtn.setAttribute('aria-pressed', String(favoritesOnly));
-    favoritesBtn.title = favoritesOnly
-      ? 'Ver todas las razas'
-      : 'Ver solo favoritos';
-  }
-
-  /**
-   * Agrega o quita una raza de favoritos y vuelve a renderizar.
-   * @param {Object} breed
-   */
-  function toggleFavorite(breed) {
-    if (!breed || breed.id == null) return;
-
-    const id = String(breed.id);
-    const index = favorites.findIndex((fav) => String(fav.id) === id);
-
-    if (index >= 0) {
-      favorites.splice(index, 1);
-    } else {
-      favorites.push({
-        id: breed.id,
-        name: breed.name,
-        origin: breed.origin,
-        temperament: breed.temperament,
-        life_span: breed.life_span,
-        image_url: breed.image_url,
-      });
-    }
-
-    saveFavorites();
-    updateFavoritesButton();
-
-    if (favoritesOnly) {
-      renderBreeds(getFavorites(), 'No tienes favoritos guardados');
-    } else {
-      renderBreeds(currentBreeds);
-    }
-  }
-
-  /**
-   * Escapa caracteres HTML para evitar inyección al construir las tarjetas.
-   * @param {string} str
-   * @returns {string}
-   */
   function escapeHtml(str) {
     return String(str ?? '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     }[c]));
   }
 
-  // ---------- Estados visuales ----------
-
-  /** Muestra el spinner de carga y limpia errores. */
   function showSpinner() {
     errorBox.textContent = '';
     countEl.textContent = 'Cargando…';
     grid.innerHTML = '<div class="spinner" aria-label="Cargando"></div>';
   }
 
-  /** Muestra un mensaje de error en lugar del grid. */
   function showError(msg) {
     grid.innerHTML = '';
     countEl.textContent = '';
     errorBox.textContent = msg;
   }
 
-  /**
-   * Renderiza la lista de razas como tarjetas.
-   * @param {Array<Object>} breeds - Lista de razas.
-   * @param {string} [emptyMessage] - Mensaje si no hay resultados.
-   */
+  function openModal(breed) {
+    const temp = traducirTemperamento(breed.temperament || '');
+    const origin = traducirOrigen(breed.origin);
+    const lifeSpan = breed.life_span ? `${breed.life_span} años` : 'No disponible';
+    const weight = breed.weight?.metric ? `${breed.weight.metric} kg` : null;
+
+    const img = breed.image_url
+      ? `<img class="modal-img" src="${escapeHtml(breed.image_url)}" alt="${escapeHtml(breed.name)}">`
+      : `<div class="modal-no-img">Sin imagen</div>`;
+
+    modalBody.innerHTML = `
+      <div class="modal-grid">
+        <div>${img}</div>
+        <div class="modal-info">
+          <h2 id="modal-title">${escapeHtml(breed.name)}</h2>
+          ${breed.alt_names ? `<p class="modal-alt">También conocido como: ${escapeHtml(breed.alt_names)}</p>` : ''}
+          <span class="origin-tag">${escapeHtml(origin)}</span>
+
+          <div class="modal-specs">
+            <div><strong>Esperanza de vida:</strong> ${escapeHtml(lifeSpan)}</div>
+            ${weight ? `<div><strong>Peso promedio:</strong> ${escapeHtml(weight)}</div>` : ''}
+            ${temp ? `<div><strong>Temperamento:</strong> ${escapeHtml(temp)}</div>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const modalImg = modalBody.querySelector('.modal-img');
+    if (modalImg) {
+      modalImg.addEventListener('error', () => {
+        const ph = document.createElement('div');
+        ph.className = 'modal-no-img';
+        ph.textContent = 'Sin imagen';
+        modalImg.replaceWith(ph);
+      });
+    }
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
   function renderBreeds(breeds, emptyMessage = 'No se encontraron razas') {
     errorBox.textContent = '';
 
@@ -170,40 +216,30 @@ import { api } from './api.js';
     }
 
     grid.innerHTML = currentBreeds.map((b) => {
-      // Imagen con fallback: si no hay `image_url`, mostramos placeholder
       const img = b.image_url
         ? `<img src="${escapeHtml(b.image_url)}" alt="${escapeHtml(b.name)}" loading="lazy">`
         : `<div class="no-img">Sin imagen</div>`;
 
-      const temp = b.temperament || '';
-      const tempShort = temp.length > 60 ? temp.slice(0, 60) + '…' : temp;
-
-      const fav = isFavorite(b.id);
-      const favLabel = fav ? 'Quitar de favoritos' : 'Agregar a favoritos';
-      const favIcon = fav ? '♥' : '♡';
+      const temp = traducirTemperamento(b.temperament || '');
+      const origin = traducirOrigen(b.origin);
+      const lifeSpan = b.life_span ? `${b.life_span} años` : '';
 
       return `
-        <article class="card">
+        <article class="card" tabindex="0" role="button" data-breed-id="${escapeHtml(String(b.id))}">
           ${img}
-          <button type="button"
-                  class="fav-btn ${fav ? 'is-fav' : ''}"
-                  data-fav-id="${escapeHtml(String(b.id))}"
-                  aria-label="${favLabel}"
-                  aria-pressed="${fav}"
-                  title="${favLabel}">
-            ${favIcon}
-          </button>
-
           <div class="card-body">
             <h3>${escapeHtml(b.name)}</h3>
-            <p class="origin">${escapeHtml(b.origin || 'Origen desconocido')}</p>
-            <p class="temperament">${escapeHtml(tempShort)}</p>
-            ${b.life_span ? `<p class="life-span">Vida: ${escapeHtml(b.life_span)}</p>` : ''}
+            <span class="origin-tag">${escapeHtml(origin)}</span>
+            <p class="temperament">${escapeHtml(temp)}</p>
+            <div class="card-footer">
+              <span>${lifeSpan ? `Vida: ${escapeHtml(lifeSpan)}` : ''}</span>
+              <span class="card-more">Ver detalle</span>
+            </div>
           </div>
         </article>`;
     }).join('');
 
-    // Fallback: si una imagen falla al cargar, la reemplazamos por el placeholder
+    // Si falla la carga de una imagen, se reemplaza por el placeholder
     grid.querySelectorAll('img').forEach((img) => {
       img.addEventListener('error', () => {
         const ph = document.createElement('div');
@@ -214,75 +250,43 @@ import { api } from './api.js';
     });
   }
 
-  // ---------- Delegación de eventos para favoritos ----------
-  grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('.fav-btn');
-    if (!btn) return;
-
-    const id = btn.dataset.favId;
-
-    const breed =
-      currentBreeds.find((b) => String(b.id) === id) ||
-      favorites.find((f) => String(f.id) === id);
-
-    if (breed) toggleFavorite(breed);
-  });
-
-  // ---------- Carga de datos ----------
-
-  /** Carga todas las razas desde el backend y las renderiza. */
   async function loadBreeds() {
-    favoritesOnly = false;
-    updateFavoritesButton();
-
     showSpinner();
     try {
-      const data = await api.breeds();
-      renderBreeds(data);
+      const breedList = await api.breeds();
+      renderBreeds(breedList);
     } catch (err) {
       showError(err.message);
     }
   }
 
-  /** Ejecuta una búsqueda y renderiza resultados. */
   async function runSearch(q) {
     showSpinner();
     try {
-      const data = await api.search(q);
-      renderBreeds(data);
+      const breedList = await api.search(q);
+      renderBreeds(breedList);
     } catch (err) {
       showError(err.message);
     }
   }
 
-  /** Carga el usuario autenticado y muestra su nombre en la barra superior. */
   async function loadUser() {
     try {
-      const me = await api.me();
-      userNameEl.textContent = `Hola, ${me.nombre}`;
+      const userData = await api.me();
+      userNameEl.textContent = `Hola, ${userData.nombre}`;
     } catch (err) {
-      // 401 se maneja dentro de `api.js` (redirige al login).
-      // Otros errores los mostramos.
       if (err.status !== 401) showError(err.message);
     }
   }
 
-  // ---------- Buscador con debounce ----------
-  // Espera 300ms desde la última tecla antes de consultar la API.
-  // Evita disparar una petición por cada pulsación.
+  // Debounce de 300ms para no pegarle a la API en cada tecla
   let timer;
   searchInput.addEventListener('input', (e) => {
     clearTimeout(timer);
-
     const q = e.target.value.trim();
-
-    // Si el usuario escribe, salimos del modo "solo favoritos"
-    favoritesOnly = false;
-    updateFavoritesButton();
 
     timer = setTimeout(async () => {
       if (q.length === 0) {
-        // Campo vacío → volver a la lista completa
         await loadBreeds();
       } else {
         await runSearch(q);
@@ -290,37 +294,56 @@ import { api } from './api.js';
     }, 300);
   });
 
-  // ---------- Botones ----------
+  grid.addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+    const breed = currentBreeds.find((b) => String(b.id) === card.dataset.breedId);
+    if (breed) openModal(breed);
+  });
+
+  grid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.card');
+    if (!card) return;
+    e.preventDefault();
+    const breed = currentBreeds.find((b) => String(b.id) === card.dataset.breedId);
+    if (breed) openModal(breed);
+  });
+
+  modalClose.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+  });
 
   clearBtn.addEventListener('click', () => {
     searchInput.value = '';
-    favoritesOnly = false;
-    updateFavoritesButton();
     loadBreeds();
   });
 
-  if (favoritesBtn) {
-    favoritesBtn.addEventListener('click', () => {
-      favoritesOnly = !favoritesOnly;
-      updateFavoritesButton();
-
-      if (favoritesOnly) {
-        renderBreeds(getFavorites(), 'No tienes favoritos guardados');
-      } else {
-        const q = searchInput.value.trim();
-        if (q) runSearch(q);
-        else loadBreeds();
-      }
-    });
-  }
-
   logoutBtn.addEventListener('click', () => {
     localStorage.removeItem('token');
-    window.location.href = 'index.html';
+    window.location.replace('index.html');
   });
 
-  // ---------- Arranque ----------
-  updateFavoritesButton();
   loadUser();
   loadBreeds();
 })();
+
+window.addEventListener('pageshow', async (event) => {
+  if (!localStorage.getItem('token')) {
+    window.location.replace('index.html');
+    return;
+  }
+  if (event.persisted) {
+    // La página volvió del bfcache: revalidamos contra el backend
+    try {
+      await api.me({ redirectOn401: false });
+    } catch (err) {
+      if (err.status === 401) {
+        localStorage.removeItem('token');
+        window.location.replace('index.html');
+      }
+    }
+  }
+});

@@ -1,9 +1,8 @@
-"""Modelos Pydantic para validación de entrada/salida de la API."""
+import re
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 
 class UserCreate(BaseModel):
-    """Datos que llegan en POST /auth/register."""
     nombre: str = Field(..., min_length=1, max_length=50)
     apellido: str = Field(..., min_length=1, max_length=50)
     email: EmailStr
@@ -18,6 +17,19 @@ class UserCreate(BaseModel):
             raise ValueError("El campo no puede estar vacío")
         return v
 
+    @field_validator("password")
+    @classmethod
+    def validate_password_strength(cls, v: str) -> str:
+        if not re.search(r"[A-Z]", v):
+            raise ValueError("La contraseña debe incluir al menos una letra mayúscula")
+        if not re.search(r"[a-z]", v):
+            raise ValueError("La contraseña debe incluir al menos una letra minúscula")
+        if not re.search(r"\d", v):
+            raise ValueError("La contraseña debe incluir al menos un número")
+        if not re.search(r"[^A-Za-z0-9]", v):
+            raise ValueError("La contraseña debe incluir al menos un carácter especial")
+        return v
+
     @model_validator(mode="after")
     def check_passwords_match(self):
         if self.password != self.password_confirm:
@@ -26,7 +38,6 @@ class UserCreate(BaseModel):
 
 
 class UserOut(BaseModel):
-    """Datos de usuario que se DEVUELVEN al cliente (nunca incluye password)."""
     id: int
     nombre: str
     apellido: str
@@ -34,12 +45,10 @@ class UserOut(BaseModel):
 
 
 class UserLogin(BaseModel):
-    """Datos que llegan en POST /auth/login."""
     email: EmailStr
     password: str
 
 
 class Token(BaseModel):
-    """Respuesta de POST /auth/login."""
     access_token: str
     token_type: str = "bearer"
